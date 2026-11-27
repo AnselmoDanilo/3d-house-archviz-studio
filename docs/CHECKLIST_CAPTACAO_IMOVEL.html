@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist de Captação de Imóvel (1 Página) — Tour 3D</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 20px;
+    }
+    .sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .top h1 { font-size: 22px; color: #0f172a; }
+    .top p { font-size: 13px; color: #475569; margin-top: 3px; }
+    .print-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .field {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .field input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      color: #0f172a;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .progress-bar {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .progress-fill {
+      background: #059669;
+      height: 100%;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #059669;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .box {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .box h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+    label.item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+    label.item input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: #059669;
+      flex-shrink: 0;
+    }
+    label.item.done span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .measures {
+      margin-top: 16px;
+      border: 1px dashed #0284c7;
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .measures h2 {
+      font-size: 13.5px;
+      color: #0369a1;
+      margin-bottom: 10px;
+    }
+    .measures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .tip {
+      margin-top: 14px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #713f12;
+    }
+    @media (max-width: 680px) {
+      .grid, .meta-row, .measures-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; padding: 8px 12px; max-width: 100%; }
+      .print-btn, .progress-bar, .progress-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top">
+      <div>
+        <h1>📋 Checklist de Captação no Imóvel (5 min)</h1>
+        <p>Use na visita para capturar fotos e vídeo perfeitos para o Estúdio 3D Interativo.</p>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+
+    <div class="meta-row">
+      <div class="field">Endereço / Nome do Imóvel<input type="text" placeholder="Ex.: Casa 02 — Bairro Centro" /></div>
+      <div class="field">Corretor Responsável<input type="text" placeholder="Seu nome" /></div>
+      <div class="field">Data da Visita<input type="text" placeholder="__/__/20__" /></div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+    <div class="progress-text">
+      <span id="ptext">0 de 12 itens concluídos</span>
+      <span><a href="./Guia_do_Corretor.html" style="color:#0284c7; text-decoration:none;">← Voltar ao Guia Completo</a></span>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <h2>1. Fotos Externas (Luz Natural)</h2>
+        <label class="item"><input type="checkbox" /><span><strong>Fachada Diagonal Esquerda</strong> (garagem até o topo do telhado)</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Fachada Diagonal Direita</strong> (mostrando recuos, escadas e janelas)</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Corredor / Rampa Lateral Esquerda</strong> (se existir)</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Corredor / Escada Lateral Direita</strong> (se existir)</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Fundos / Quintal (2 ângulos)</strong> pegando pergolado, lavanderia e muros</span></label>
+      </div>
+
+      <div class="box">
+        <h2>2. Fotos Internas + Vídeo</h2>
+        <label class="item"><input type="checkbox" /><span><strong>Preparação:</strong> abrir cortinas/persianas e acender as luzes</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Sala de Estar:</strong> 2 fotos em lados opostos (pegando chão e teto)</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Cozinha:</strong> 2 fotos (pia/janela + porta dos fundos/mesa)</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Quartos:</strong> 1–2 fotos da porta de cada quarto mostrando janela</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Banheiros:</strong> 1 foto da porta mostrando box, vaso e janela</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Corredor Central:</strong> 1 foto olhando da sala para o corredor</span></label>
+        <label class="item"><input type="checkbox" /><span><strong>Vídeo Walkthrough (25–45s):</strong> caminhando bem devagar conectando todos os cômodos sem cortes</span></label>
+      </div>
+    </div>
+
+    <div class="measures">
+      <h2>3. Medidas Rápidas Opcionais (Se levar trena a laser na visita)</h2>
+      <div class="measures-grid">
+        <div class="field" style="background:#fff;">Largura da Fachada (m)<input type="text" placeholder="Ex.: 6,00 m" /></div>
+        <div class="field" style="background:#fff;">Comprimento da Casa (m)<input type="text" placeholder="Ex.: 10,60 m" /></div>
+        <div class="field" style="background:#fff;">Largura / Prof. Garagem (m)<input type="text" placeholder="Ex.: 3,00 x 5,50 m" /></div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>💡 Envio rápido:</strong> selecione todas as fotos + o vídeo no WhatsApp, baixe o arquivo <code>.zip</code> na pasta <code>3Dmodels</code> e peça ao assistente para criar o Tour 3D completo!
+    </div>
+  </div>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('.item input[type="checkbox"]'));
+    const fill = document.getElementById('fill');
+    const ptext = document.getElementById('ptext');
+    function update() {
+      const done = boxes.filter(b => b.checked).length;
+      boxes.forEach(b => b.parentElement.classList.toggle('done', b.checked));
+      fill.style.width = `${(done / boxes.length) * 100}%`;
+      ptext.textContent = `${done} de ${boxes.length} itens concluídos`;
+    }
+    boxes.forEach(b => b.addEventListener('change', update));
+    update();
+  </script>
+</body>
+</html>

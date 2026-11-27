@@ -1,0 +1,40 @@
+# ==============================================================================
+# Privacy & Sensitive Personal Media (NEVER commit real client/family media!)
+# ==============================================================================
+WhatsApp*.zip
+*.zip
+projects/*/references/
+projects/*/raw/
+_private*/
+*WhatsApp*
+
+# ==============================================================================
+# Local Python, Node, Blender Caches & Third-Party Clones
+# ==============================================================================
+.venv/
+.uv_cache/
+__pycache__/
+*.py[cod]
+viewer/node_modules/
+viewer/dist/
+viewer/public/docs/
+/references/
+optix7cache.db
+*.blend1
+*.blend2
+
+# ==============================================================================
+# Large Regenerable 3D Binaries & CC0 Downloads (auto-built via scripts)
+# ==============================================================================
+assets_cc0/
+viewer/public/hdris/
+viewer/public/models/*.glb
+projects/*/output/*.blend
+projects/*/output/*.glb
+projects/*/output/commercial/_reel_frames/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

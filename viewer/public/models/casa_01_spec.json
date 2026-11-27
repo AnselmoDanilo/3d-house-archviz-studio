@@ -1,0 +1,417 @@
+{
+  "project_name": "Casa_01_Residencia_Inclinada",
+  "units": "meters",
+  "coordinate_convention": "+X Right (facing front), +Y Back (toward rear pergola/yard), +Z Up (0.0m = lower garage floor)",
+  "levels": {
+    "garage_floor_z": 0.0,
+    "main_slab_bottom_z": 2.20,
+    "main_floor_z": 2.35,
+    "ceiling_height": 2.80,
+    "ceiling_z": 5.15,
+    "rear_yard_z": 2.30
+  },
+  "lot": {
+    "x_min": -2.50,
+    "x_max": 7.80,
+    "y_min": -5.00,
+    "y_max": 19.50,
+    "boundary_wall_height": 2.40
+  },
+  "house_footprint": {
+    "x_min": 0.0,
+    "x_max": 6.00,
+    "y_min": 0.0,
+    "y_max": 10.60,
+    "balcony_y_min": -1.45
+  },
+  "slabs": [
+    {
+      "name": "Slab_Garage_Floor",
+      "storey": "garage",
+      "x_min": 0.0,
+      "x_max": 6.00,
+      "y_min": -5.00,
+      "y_max": 6.00,
+      "z_min": -0.18,
+      "z_max": 0.0,
+      "material": "concrete_yard",
+      "external": true
+    },
+    {
+      "name": "Slab_Main_And_Balcony",
+      "storey": "main",
+      "x_min": 0.0,
+      "x_max": 6.00,
+      "y_min": -1.45,
+      "y_max": 10.60,
+      "z_min": 2.20,
+      "z_max": 2.35,
+      "material": "stucco_grey",
+      "external": true
+    },
+    {
+      "name": "Slab_Main_Porcelain_Finish",
+      "storey": "main",
+      "x_min": 0.16,
+      "x_max": 5.84,
+      "y_min": 0.16,
+      "y_max": 10.44,
+      "z_min": 2.35,
+      "z_max": 2.365,
+      "material": "porcelain_marble",
+      "external": false
+    },
+    {
+      "name": "Slab_Balcony_Tile_Finish",
+      "storey": "main",
+      "x_min": 0.03,
+      "x_max": 5.97,
+      "y_min": -1.42,
+      "y_max": 0.02,
+      "z_min": 2.35,
+      "z_max": 2.362,
+      "material": "porcelain_marble",
+      "external": true
+    },
+    {
+      "name": "Slab_Rear_Veranda_Floor",
+      "storey": "main",
+      "x_min": 0.0,
+      "x_max": 6.00,
+      "y_min": 10.60,
+      "y_max": 13.45,
+      "z_min": 2.22,
+      "z_max": 2.35,
+      "material": "porcelain_marble",
+      "external": true
+    },
+    {
+      "name": "Slab_Ceiling_Main",
+      "storey": "main",
+      "x_min": 0.0,
+      "x_max": 6.00,
+      "y_min": 0.0,
+      "y_max": 10.60,
+      "z_min": 5.15,
+      "z_max": 5.29,
+      "material": "white_plaster",
+      "external": false,
+      "in_roof_collection": true
+    }
+  ],
+  "walls": [
+    {
+      "name": "Wall_Garage_Front",
+      "storey": "garage",
+      "external": true,
+      "start": [0.0, 0.09],
+      "end": [6.00, 0.09],
+      "z_base": 0.0,
+      "height": 2.20,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": [
+        {
+          "name": "Opening_Garage_Bay",
+          "kind": "opening",
+          "offset": 0.35,
+          "width": 2.95,
+          "sill": 0.0,
+          "height": 2.12
+        }
+      ]
+    },
+    {
+      "name": "Wall_Garage_Left",
+      "storey": "garage",
+      "external": true,
+      "start": [0.09, 0.0],
+      "end": [0.09, 10.60],
+      "z_base": 0.0,
+      "height": 2.20,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": []
+    },
+    {
+      "name": "Wall_Garage_Right",
+      "storey": "garage",
+      "external": true,
+      "start": [5.91, 0.0],
+      "end": [5.91, 10.60],
+      "z_base": 0.0,
+      "height": 2.20,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": []
+    },
+    {
+      "name": "Wall_Garage_Back",
+      "storey": "garage",
+      "external": true,
+      "start": [0.0, 5.60],
+      "end": [6.00, 5.60],
+      "z_base": 0.0,
+      "height": 2.20,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": []
+    },
+    {
+      "name": "Wall_Ext_Front",
+      "storey": "main",
+      "external": true,
+      "start": [0.0, 0.09],
+      "end": [6.00, 0.09],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": [
+        {
+          "name": "Door_Balcony_Sliding",
+          "kind": "door",
+          "style": "sliding_balcony_black",
+          "offset": 1.65,
+          "width": 2.70,
+          "sill": 0.0,
+          "height": 2.15
+        }
+      ]
+    },
+    {
+      "name": "Wall_Ext_Left",
+      "storey": "main",
+      "external": true,
+      "start": [0.09, 0.0],
+      "end": [0.09, 10.60],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": [
+        {
+          "name": "Door_Entry_Side",
+          "kind": "door",
+          "style": "entry_white",
+          "offset": 2.05,
+          "width": 0.90,
+          "sill": 0.0,
+          "height": 2.10
+        },
+        {
+          "name": "Win_Bathroom",
+          "kind": "window",
+          "style": "black_maxim_ar",
+          "offset": 4.35,
+          "width": 0.60,
+          "sill": 1.55,
+          "height": 0.55
+        },
+        {
+          "name": "Win_Kitchen",
+          "kind": "window",
+          "style": "black_sliding_kitchen",
+          "offset": 7.10,
+          "width": 1.60,
+          "sill": 1.05,
+          "height": 1.05
+        }
+      ]
+    },
+    {
+      "name": "Wall_Ext_Right",
+      "storey": "main",
+      "external": true,
+      "start": [5.91, 0.0],
+      "end": [5.91, 10.60],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": [
+        {
+          "name": "Win_Bedroom1",
+          "kind": "window",
+          "style": "white_venetian_3leaf",
+          "offset": 4.30,
+          "width": 1.40,
+          "sill": 1.05,
+          "height": 1.05
+        },
+        {
+          "name": "Win_Bedroom2_Master",
+          "kind": "window",
+          "style": "white_venetian_3leaf",
+          "offset": 8.00,
+          "width": 1.40,
+          "sill": 1.05,
+          "height": 1.05
+        }
+      ]
+    },
+    {
+      "name": "Wall_Ext_Rear",
+      "storey": "main",
+      "external": true,
+      "start": [0.0, 10.51],
+      "end": [6.00, 10.51],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": [
+        {
+          "name": "Door_Rear_Kitchen",
+          "kind": "door",
+          "style": "rear_grille_glass",
+          "offset": 0.55,
+          "width": 0.90,
+          "sill": 0.0,
+          "height": 2.10
+        }
+      ]
+    },
+    {
+      "name": "Wall_Rear_Privacy_Wing",
+      "storey": "main",
+      "external": true,
+      "start": [0.09, 10.60],
+      "end": [0.09, 12.90],
+      "z_base": 2.35,
+      "height": 2.30,
+      "thickness": 0.16,
+      "material": "stucco_grey",
+      "openings": []
+    },
+    {
+      "name": "Wall_Int_Living_Back",
+      "storey": "main",
+      "external": false,
+      "start": [0.18, 3.30],
+      "end": [5.82, 3.30],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.14,
+      "material": "interior_grey",
+      "openings": [
+        {
+          "name": "Arch_Corridor_Entry",
+          "kind": "opening",
+          "offset": 1.97,
+          "width": 1.00,
+          "sill": 0.0,
+          "height": 2.25
+        }
+      ]
+    },
+    {
+      "name": "Wall_Int_Corridor_Left",
+      "storey": "main",
+      "external": false,
+      "start": [2.08, 3.30],
+      "end": [2.08, 5.70],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.14,
+      "material": "interior_grey",
+      "openings": [
+        {
+          "name": "Door_Bathroom",
+          "kind": "door",
+          "style": "interior_white",
+          "offset": 0.35,
+          "width": 0.70,
+          "sill": 0.0,
+          "height": 2.10
+        }
+      ]
+    },
+    {
+      "name": "Wall_Int_Bath_Kitchen_Divider",
+      "storey": "main",
+      "external": false,
+      "start": [0.18, 5.70],
+      "end": [2.15, 5.70],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.14,
+      "material": "interior_grey",
+      "openings": []
+    },
+    {
+      "name": "Wall_Int_Corridor_Right",
+      "storey": "main",
+      "external": false,
+      "start": [3.22, 3.30],
+      "end": [3.22, 10.42],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.14,
+      "material": "interior_grey",
+      "openings": [
+        {
+          "name": "Door_Bedroom1",
+          "kind": "door",
+          "style": "interior_white",
+          "offset": 1.35,
+          "width": 0.80,
+          "sill": 0.0,
+          "height": 2.10
+        },
+        {
+          "name": "Door_Bedroom2_Master",
+          "kind": "door",
+          "style": "interior_white",
+          "offset": 3.65,
+          "width": 0.80,
+          "sill": 0.0,
+          "height": 2.10
+        }
+      ]
+    },
+    {
+      "name": "Wall_Int_Bedroom_Divider",
+      "storey": "main",
+      "external": false,
+      "start": [3.22, 6.80],
+      "end": [5.82, 6.80],
+      "z_base": 2.35,
+      "height": 2.80,
+      "thickness": 0.14,
+      "material": "interior_grey",
+      "openings": []
+    }
+  ],
+  "roof": {
+    "x_min": 0.0,
+    "x_max": 6.00,
+    "y_min": 0.0,
+    "y_max": 10.60,
+    "z_eave": 5.20,
+    "ridge_rise": 1.15,
+    "overhang_x": 0.55,
+    "overhang_front": 0.90,
+    "overhang_back": 0.55
+  },
+  "pergola": {
+    "x_min": -0.05,
+    "x_max": 6.05,
+    "y_attach": 10.60,
+    "depth": 2.85,
+    "z_floor": 2.35,
+    "z_high": 4.92,
+    "z_low": 4.55,
+    "post_xs": [0.05, 3.00, 5.95]
+  },
+  "rooms": [
+    { "name": "Sala_de_Estar", "x_min": 0.18, "x_max": 5.82, "y_min": 0.18, "y_max": 3.23 },
+    { "name": "Banheiro_Social", "x_min": 0.18, "x_max": 2.01, "y_min": 3.37, "y_max": 5.63 },
+    { "name": "Corredor_Central", "x_min": 2.15, "x_max": 3.15, "y_min": 3.37, "y_max": 7.40 },
+    { "name": "Cozinha", "x_min": 0.18, "x_max": 3.15, "y_min": 5.77, "y_max": 10.42 },
+    { "name": "Quarto_1", "x_min": 3.29, "x_max": 5.82, "y_min": 3.37, "y_max": 6.73 },
+    { "name": "Quarto_2_Casal", "x_min": 3.29, "x_max": 5.82, "y_min": 6.87, "y_max": 10.42 },
+    { "name": "Varanda_Frontal", "x_min": 0.0, "x_max": 6.00, "y_min": -1.45, "y_max": 0.0 },
+    { "name": "Area_de_Servico_Pergolado", "x_min": 0.0, "x_max": 6.00, "y_min": 10.60, "y_max": 13.45 }
+  ]
+}

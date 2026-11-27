@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa 01 — Estúdio 3D Cinematográfico Interativo</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport"></canvas>
+
+      <!-- Floating Room Labels Overlay -->
+      <div id="labels-layer"></div>
+
+      <!-- Top Header HUD -->
+      <header class="top-bar glass">
+        <div class="brand">
+          <span class="dot"></span>
+          <div>
+            <h1>Casa 01 — Estúdio 3D Comercial</h1>
+            <p class="subtitle">PBR 2K CC0 • HDRI Real • Blender 4.5 + Three.js</p>
+          </div>
+        </div>
+        <div class="cam-pills" id="cam-presets">
+          <button class="pill active" data-cam="frontLeft">Fachada Esq.</button>
+          <button class="pill" data-cam="frontRight">Fachada Dir.</button>
+          <button class="pill" data-cam="rearPergola">Fundos / Pergolado</button>
+          <button class="pill" data-cam="plan2d">Planta 2D / Corte</button>
+          <button class="pill" data-cam="living">Sala de Estar</button>
+          <button class="pill" data-cam="kitchen">Cozinha</button>
+          <a class="pill" href="/docs/Guia_do_Corretor.html" target="_blank" style="text-decoration:none;border-color:rgba(56,189,248,0.55);color:#7dd3fc;">📖 Guia</a>
+        </div>
+        <div class="status-badge" id="status-badge">Carregando PBR 2K...</div>
+      </header>
+
+      <!-- Left Sidebar Controls -->
+      <aside class="sidebar glass">
+        <section class="panel">
+          <h2>Atmosfera Comercial (HDRI + LEDs)</h2>
+          <div class="mood-grid" id="mood-switcher">
+            <button class="mood-btn active" data-mood="daylight">☀️ Dia</button>
+            <button class="mood-btn" data-mood="golden_hour">🌅 Golden</button>
+            <button class="mood-btn" data-mood="blue_hour">🌙 Blue Hour</button>
+          </div>
+          <label class="slider-row" style="margin-top:8px;">
+            <span>Hora do Sol: <strong id="sun-label">10:30</strong></span>
+            <input type="range" id="sun-slider" min="6.5" max="17.5" step="0.25" value="10.5" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Camadas & Corte</h2>
+          <label class="toggle"><input type="checkbox" id="chk-roof" checked /><span>Telhado 3D, Forro & Pergolado</span></label>
+          <label class="toggle"><input type="checkbox" id="chk-interior" checked /><span>Paredes Internas</span></label>
+          <label class="toggle"><input type="checkbox" id="chk-furniture" checked /><span>Mobília & Staging</span></label>
+          <label class="toggle"><input type="checkbox" id="chk-site" checked /><span>Terreno, Muros & Entorno</span></label>
+          <label class="toggle"><input type="checkbox" id="chk-labels" checked /><span>Rótulos & Áreas (m²)</span></label>
+        </section>
+
+        <section class="panel">
+          <h2>Simulador de Reforma (Cores)</h2>
+          <div class="swatch-group">
+            <span class="swatch-label">Fachada Externa</span>
+            <div class="swatches" data-target="stucco">
+              <button class="swatch active" style="background:#ffffff" data-color="#ffffff" title="Original PBR"></button>
+              <button class="swatch" style="background:#f3efe6" data-color="#f3efe6" title="Off-White Areia"></button>
+              <button class="swatch" style="background:#d6cfc2" data-color="#d6cfc2" title="Greige Moderno"></button>
+              <button class="swatch" style="background:#6c737c" data-color="#6c737c" title="Grafite Arquitetônico"></button>
+              <button class="swatch" style="background:#a7b8ae" data-color="#a7b8ae" title="Verde Sálvia"></button>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <span class="swatch-label">Paredes Internas</span>
+            <div class="swatches" data-target="interior">
+              <button class="swatch active" style="background:#ffffff" data-color="#ffffff" title="Original PBR"></button>
+              <button class="swatch" style="background:#f7f4ee" data-color="#f7f4ee" title="Branco Gelo"></button>
+              <button class="swatch" style="background:#e8dfd1" data-color="#e8dfd1" title="Linho Quente"></button>
+              <button class="swatch" style="background:#cad6cf" data-color="#cad6cf" title="Menta Suave"></button>
+            </div>
+          </div>
+          <div class="swatch-group">
+            <span class="swatch-label">Piso Principal</span>
+            <div class="swatches" data-target="floor">
+              <button class="swatch active" style="background:#ffffff" data-color="#ffffff" title="Porcelanato Calacatta"></button>
+              <button class="swatch" style="background:#d9bc97" data-color="#d9bc97" title="Tom Amadeirado"></button>
+              <button class="swatch" style="background:#b5b8bd" data-color="#b5b8bd" title="Cimento Queimado"></button>
+              <button class="swatch" style="background:#5a5f66" data-color="#5a5f66" title="Porcelanato Grafite"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Adicionar Móveis (Estilo Planner)</h2>
+          <p class="hint">Clique para inserir, arraste no piso ou aperte <strong>R</strong> (girar) / <strong>Del</strong> (remover).</p>
+          <div class="furn-grid">
+            <button class="btn-furn" data-add="sofa">Sofá L</button>
+            <button class="btn-furn" data-add="table">Mesa 6 Lug.</button>
+            <button class="btn-furn" data-add="bed">Cama Queen</button>
+            <button class="btn-furn" data-add="wardrobe">Armário</button>
+            <button class="btn-furn" data-add="bbq">Churrasqueira</button>
+            <button class="btn-furn" data-add="plant">Vaso Planta</button>
+            <button class="btn-furn" data-add="car">Carro Garagem</button>
+            <button class="btn-furn danger" id="btn-clear-furn">Limpar Novos</button>
+          </div>
+          <div id="selected-item-bar" class="selected-bar hidden">
+            <span id="selected-item-name">Item</span>
+            <div>
+              <button class="mini-btn" id="btn-rot-item">Girar 45°</button>
+              <button class="mini-btn danger" id="btn-del-item">Remover</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Ferramentas de Visita</h2>
+          <div class="tool-row">
+            <button class="tool-btn" id="btn-measure">📏 Trena (2 pts)</button>
+            <button class="tool-btn" id="btn-walk">🚶 Passeio WASD</button>
+          </div>
+          <div id="measure-output" class="measure-out hidden">Clique em 2 pontos no modelo...</div>
+        </section>
+      </aside>
+
+      <!-- Bottom Info Bar -->
+      <footer class="bottom-bar glass">
+        <span><strong>Casa 01 • Qualidade Comercial:</strong> Texturas PBR 2K Reais • Reflexos HDRI • Telhas Cerâmicas 3D • Spots LED</span>
+        <span><strong>Controles:</strong> Esq. Orbitar • Dir. Mover • Scroll Zoom • WASD Passeio</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

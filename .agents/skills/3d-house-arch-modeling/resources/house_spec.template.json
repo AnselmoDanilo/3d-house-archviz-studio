@@ -1,0 +1,89 @@
+{
+  "project_name": "Novo_Imovel_Template",
+  "units": "meters",
+  "coordinate_convention": "+X Right (facing front), +Y Back, +Z Up",
+  "levels": {
+    "garage_floor_z": 0.0,
+    "main_slab_bottom_z": 0.0,
+    "main_floor_z": 0.15,
+    "ceiling_height": 2.80,
+    "ceiling_z": 2.95,
+    "rear_yard_z": 0.05
+  },
+  "lot": {
+    "x_min": -1.50,
+    "x_max": 8.50,
+    "y_min": -4.00,
+    "y_max": 16.00,
+    "boundary_wall_height": 2.40
+  },
+  "house_footprint": {
+    "x_min": 0.0,
+    "x_max": 7.00,
+    "y_min": 0.0,
+    "y_max": 10.00,
+    "balcony_y_min": -1.20
+  },
+  "slabs": [
+    {
+      "name": "Slab_Main_Floor",
+      "storey": "main",
+      "x_min": 0.0,
+      "x_max": 7.00,
+      "y_min": 0.0,
+      "y_max": 10.00,
+      "z_min": 0.0,
+      "z_max": 0.15,
+      "material": "porcelain_marble",
+      "external": true
+    }
+  ],
+  "walls": [
+    {
+      "name": "Wall_Ext_Front",
+      "storey": "main",
+      "external": true,
+      "start": [0.0, 0.09],
+      "end": [7.00, 0.09],
+      "z_base": 0.15,
+      "height": 2.80,
+      "thickness": 0.18,
+      "material": "stucco_grey",
+      "openings": [
+        {
+          "name": "Door_Main_Entry",
+          "kind": "door",
+          "style": "entry_white",
+          "offset": 1.20,
+          "width": 0.90,
+          "sill": 0.0,
+          "height": 2.10
+        }
+      ]
+    }
+  ],
+  "roof": {
+    "x_min": 0.0,
+    "x_max": 7.00,
+    "y_min": 0.0,
+    "y_max": 10.00,
+    "z_eave": 3.00,
+    "ridge_rise": 1.15,
+    "overhang_x": 0.55,
+    "overhang_front": 0.70,
+    "overhang_back": 0.55
+  },
+  "pergola": {
+    "x_min": 0.0,
+    "x_max": 7.00,
+    "y_attach": 10.00,
+    "depth": 2.80,
+    "z_floor": 0.15,
+    "z_high": 2.85,
+    "z_low": 2.50,
+    "post_xs": [0.10, 3.50, 6.90]
+  },
+  "rooms": [
+    { "name": "Sala_de_Estar", "x_min": 0.18, "x_max": 6.82, "y_min": 0.18, "y_max": 4.00 }
+  ]
+}
